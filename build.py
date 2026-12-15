@@ -1,10 +1,10 @@
 import argparse
 import shutil
+import subprocess
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
-import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markdown_it import MarkdownIt
 
@@ -13,20 +13,21 @@ ROOT = Path(__file__).resolve().parent
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
+def creation_date(path):
+    additions = subprocess.check_output(
+        [
+            "git", "log", "--follow", "--diff-filter=A", "--format=%as",
+            "--", str(path.relative_to(ROOT)),
+        ],
+        cwd=ROOT,
+        text=True,
+    ).splitlines()
+    # Use today's date when previewing a new note before its first commit.
+    return additions[-1] if additions else date.today().isoformat()
+
+
 def read_note(path):
-    opening, _, content = path.read_text(encoding="utf-8").partition("\n")
-    if not content.endswith("\n"):
-        content += "\n"
-    front_matter, closing, body = content.partition("\n---\n")
-    if opening != "---" or not closing:
-        raise ValueError(f"{path.name}: expected a date between --- lines")
-
-    metadata = yaml.safe_load(front_matter)
-    try:
-        published = date.fromisoformat(str(metadata["date"]))
-    except (KeyError, TypeError, ValueError) as error:
-        raise ValueError(f"{path.name}: expected a date in YYYY-MM-DD format") from error
-
+    body = path.read_text(encoding="utf-8")
     environment = {}
     tokens = MARKDOWN.parse(body, environment)
     headings = [
@@ -46,7 +47,7 @@ def read_note(path):
 
     filename = path.with_suffix(".html").name
     return {
-        "date": published.isoformat(),
+        "date": creation_date(path),
         "title": title,
         "filename": filename,
         "url": f"notes/{quote(filename)}",
