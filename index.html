@@ -1,89 +1,25 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111810">
-  <meta name="description" content="6eanut 的 LLVM 社区贡献笔记，记录 Clang、RISC-V 和 LoongArch 的问题复现、补丁与测试。">
-  <title>LLVM Book · 6eanut 的贡献笔记</title>
-  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <title>LLVM BOOK</title>
   <link rel="stylesheet" href="assets/book.css">
-  <script src="assets/filter.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="./" aria-label="LLVM Book 首页"><span class="book-icon" aria-hidden="true"></span>llvm-book</a>
-      <nav aria-label="主导航">
-        <a href="#contributions" aria-current="location">贡献记录</a>
-        <a href="https://github.com/6eanut">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
+  <header class="shell site-header">
+    <h1 class="wordmark">LLVM-<span>BOOK</span></h1>
   </header>
-
-  <main id="main" class="shell" tabindex="-1">
-    <section class="hero" aria-labelledby="book-title">
-      <div class="hero-content">
-        <p class="hero-label"><span aria-hidden="true"></span>LLVM 社区贡献笔记</p>
-        <h1 id="book-title">LLVM <em>BOOK</em></h1>
-        <p class="hero-description">记录我在 LLVM 社区的贡献，从复现编译器问题，到编写补丁、验证和跟进上游评审。</p>
-        <a class="primary-link" href="#contributions">浏览贡献记录 <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art">
-        <img src="assets/book-cover.webp" alt="" width="672" height="504" fetchpriority="high">
-      </div>
-    </section>
-
-    <section id="contributions" class="contributions" aria-labelledby="contributions-title">
-      <div class="section-header">
-        <h2 id="contributions-title">贡献记录</h2>
-        <div class="filter-bar" role="group" aria-label="按状态筛选贡献" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="merged" aria-pressed="false">已合入</button>
-          <button type="button" data-filter="review" aria-pressed="false">审核中</button>
-          <button type="button" data-filter="research" aria-pressed="false">调研中</button>
-        </div>
-      </div>
-      <p id="filter-count" class="visually-hidden" aria-live="polite"></p>
-      <ul class="entries">
-        <li class="entry" data-status="merged">
-          <a href="notes/riscv-bitint.html" class="entry-link">
-            <div class="entry-content">
-              <div class="entry-meta"><span class="status status-merged">已合入</span><span>RISC-V</span><span>PR #248041</span></div>
-              <h3>修复 RISC-V 的 <code>_BitInt</code> 可变参数对齐</h3>
-              <p>让 RV64 的对象布局和 <code>va_arg</code> 读取遵守 ABI 对齐规则。</p>
-            </div>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li class="entry" data-status="review">
-          <a href="notes/loongarch-bitint.html" class="entry-link">
-            <div class="entry-content">
-              <div class="entry-meta"><span class="status status-review">审核中</span><span>LoongArch</span><span>PR #248361</span></div>
-              <h3>处理 LoongArch 可变参数的显式对齐</h3>
-              <p>核对调用方与 <code>va_arg</code> 对显式提高或降低对齐的 <code>_BitInt</code> 是否一致。</p>
-            </div>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li class="entry" data-status="research">
-          <a href="notes/riscv-int128.html" class="entry-link">
-            <div class="entry-content">
-              <div class="entry-meta"><span class="status status-research">调研中</span><span>RISC-V</span><span>Issue #247046</span></div>
-              <h3>追踪 RV64 上 <code>__int128</code> 的 <code>va_arg</code> 错读</h3>
-              <p>复现 <code>aligned(32)</code> 和 <code>aligned(1)</code> 在寄存器与栈上传参时的差异。</p>
-            </div>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+  <main class="shell">
+    <ul class="entries">
+      <li>
+        <a class="entry-link" href="notes/riscv-bitint.html">
+          <time datetime="2026-12-14">2026-12-14</time>
+          <span>[Clang][RISCV] Fix va_arg alignment for direct _BitInt arguments</span>
+        </a>
+      </li>
+    </ul>
   </main>
-
-  <footer class="shell site-footer">
-    <span class="footer-brand">LLVM BOOK</span>
-    <a href="https://github.com/6eanut">6eanut on GitHub <span aria-hidden="true">↗</span></a>
-  </footer>
 </body>
 </html>
