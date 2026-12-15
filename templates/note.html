@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+  <header class="shell site-header">
+    <a class="wordmark" href="{{ root }}/" aria-label="LLVM BOOK 首页">LLVM-<span>BOOK</span></a>
+  </header>
+  <main class="shell note">
+    <article>
+      <header class="note-header">
+        <time datetime="{{ note.date }}">{{ note.date }}</time>
+        <h1 lang="en">{{ note.title }}</h1>
+      </header>
+      {% if note.body_html %}
+      {{ note.body_html | safe }}
+      {% endif %}
+    </article>
+  </main>
+{% endblock %}

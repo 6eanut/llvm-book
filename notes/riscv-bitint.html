@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111810">
-  <meta name="description" content="RISC-V _BitInt 可变参数的对齐问题、修复与回归测试。">
   <title>LLVM BOOK</title>
   <link rel="stylesheet" href="../assets/book.css">
 </head>
@@ -15,18 +14,9 @@
   <main class="shell note">
     <article>
       <header class="note-header">
-        <div class="entry-meta"><span class="status status-merged">已合入</span><span>RISC-V</span><time datetime="2026-12-14">2026-12-14</time></div>
-        <h1>修复 RISC-V 的 <code>_BitInt</code> 可变参数对齐</h1>
-        <p class="note-lead">调用方跳过了填充槽，<code>va_arg</code> 也必须跳过同一个槽。</p>
-        <a href="https://github.com/llvm/llvm-project/pull/248041">查看上游 PR #248041 <span aria-hidden="true">↗</span></a>
+        <time datetime="2026-12-14">2026-12-14</time>
+        <h1 lang="en">[Clang][RISCV] Fix va_arg alignment for direct _BitInt arguments</h1>
       </header>
-      <h2>问题</h2>
-      <p>在 RV64 的非 E ABI 上，调用方将 65 至 128 位的 <code>_BitInt</code> 可变参数按 16 字节对齐传递。Clang 原来为这些类型计算出 8 字节的对象对齐，<code>va_arg</code> 会沿用这个值。遇到调用方留下的填充时，当前参数和后续参数都可能读错。</p>
-      <h2>修复</h2>
-      <p>按照 RISC-V psABI 将 RV64 的 <code>BitIntMaxAlign</code> 设为 128 位。直接传递的 <code>_BitInt</code> 在 <code>va_arg</code> 中使用自然对齐，并继续应用 E ABI 的对齐限制。这样即使 typedef 显式指定了对齐，读取位置也能和调用方一致。</p>
-      <h2>验证</h2>
-      <p>新增 Clang CodeGen 测试，覆盖 RV32、RV64、E ABI、间接参数和显式提高对齐的 typedef。检查包括实际地址对齐、<code>va_list</code> 的推进，以及后续 <code>int</code> 从哪里读取。另用 QEMU 验证了寄存器和栈传参。</p>
-      <p>问题与规范见 <a href="https://github.com/llvm/llvm-project/issues/247898">LLVM Issue #247898</a> 和 <a href="https://riscv-non-isa.github.io/riscv-elf-psabi-doc/#c-c-type-sizes-and-alignments">RISC-V psABI</a>。</p>
     </article>
   </main>
 </body>
