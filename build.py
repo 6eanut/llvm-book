@@ -68,6 +68,9 @@ def build(destination):
     notes.sort(key=lambda note: note["date"], reverse=True)
     (destination / "notes").mkdir(parents=True, exist_ok=True)
     shutil.copytree(ROOT / "assets", destination / "assets", dirs_exist_ok=True)
+    note_images = ROOT / "notes" / "image"
+    if note_images.is_dir():
+        shutil.copytree(note_images, destination / "notes" / "image", dirs_exist_ok=True)
 
     index = templates.get_template("index.html")
     html = index.render(root=".", language="en", notes=notes)
